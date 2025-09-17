@@ -2,7 +2,7 @@ version: "3.8"
 
 services:
   db:
-    container_name: postgres-db
+    container_name: postgres-db-login
     image: postgres:latest
     environment:
       POSTGRES_USER: login
@@ -16,8 +16,15 @@ services:
       - db
     restart: unless-stopped
 
+  mail_dev:
+    container_name: mail-dev-bsn
+    image: maildev/maildev
+    ports:
+      - 1080:1080
+      - 1025:1025
+
 networks:
   db:
     driver: bridge
 volumes:
-  db:"
+  db:

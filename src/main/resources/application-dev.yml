@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5332/login_form
+    username: login
+    password: password
+    driver-class-name : org.postgresql-Driver
+  jpa:
+    hibernate:
+      ddl-auto : update
+
+    properties:
+      hibernate:
+        format_sql : true
+    database: postgresql
+    database-platform: org.hibernate.dialect.PostgreSLDialect
+mail:
+  host: localhost
+  port: 1025
+  username: sohaib
+  password : sohaib
+
+  properties:
+    mail :
+      smtp:
+        trust : "*"
+      auth: ture
+      starttls:
+        enable :
+          connectiontimeout: 5000
+          timeout : 3000
+          writetimeout: 5000
+
