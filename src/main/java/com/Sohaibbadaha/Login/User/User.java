@@ -29,8 +29,8 @@ public class User implements UserDetails , Principal {
     @Column(unique = true)
     private String email;
     private String password;
-    private Boolean accountlocked;
-    private Boolean enable;
+    private boolean accountlocked;
+    private boolean enable;
 
     @CreatedDate
     @Column(nullable = false ,updatable = false)

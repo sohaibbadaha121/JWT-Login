@@ -29,4 +29,8 @@ mail:
           connectiontimeout: 5000
           timeout : 3000
           writetimeout: 5000
-
+application:
+  security:
+    jwt:
+      secret-key : CA71E36A8B74346C2358A46AEAB81
+      expriation: 864000
