@@ -1,7 +1,11 @@
 package com.Sohaibbadaha.Login.auth;
 
+import com.Sohaibbadaha.Login.Email.EmailService;
+import com.Sohaibbadaha.Login.Email.EmailTemplateName;
 import com.Sohaibbadaha.Login.User.*;
+import jakarta.mail.MessagingException;
 import lombok.RequiredArgsConstructor;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
@@ -16,15 +20,12 @@ public class AuthService {
     private final UserRepo userRepo;
     private final PasswordEncoder passwordEncoder;
     private final TokenRepo tokenRepo;
+    private final EmailService emailService;
+    private String activationUrl ="http://localhost:4200/activate-account";
 
-    public AuthService(RoleRepo roleRepo, UserRepo userRepo, PasswordEncoder passwordEncoder, TokenRepo tokenRepo) {
-        this.roleRepo = roleRepo;
-        this.userRepo = userRepo;
-        this.passwordEncoder = passwordEncoder;
-        this.tokenRepo = tokenRepo;
-    }
 
-    public void registar(RegistrationRequest request){
+
+    public void registar(RegistrationRequest request) throws MessagingException {
 
         var userRole = roleRepo.findByName("USER")
                 .orElseThrow( () ->new IllegalStateException("ROLE USER was not initialized"));
@@ -40,12 +41,20 @@ public class AuthService {
 
         sendValidationEmail(user);
 
-
     }
 
-    private void sendValidationEmail(User user) {
+    private void sendValidationEmail(User user) throws MessagingException {
 
-        var newToken = generateAndSaveToken(user);
+        String newToken = generateAndSaveToken(user).toString();
+
+        emailService.sendEmail(
+                user.getEmail(),
+                user.fullname(),
+                EmailTemplateName.ACTIVATE_ACCOUNT,
+                activationUrl,
+                newToken,
+                "Account activation"
+        );
     }
 
     private Object generateAndSaveToken(User user) {
@@ -67,7 +76,7 @@ public class AuthService {
         SecureRandom secureRandom = new SecureRandom();
         for (int i=0 ;i <length ;i ++){
             int randomIndex =secureRandom.nextInt(characters.length());
-            codeBulider.append(characters.indexOf(randomIndex));
+            codeBulider.append(characters.charAt(randomIndex));
         }
         return codeBulider.toString();
     }

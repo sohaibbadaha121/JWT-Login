@@ -9,12 +9,9 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class UserDS implements UserDetailsService {
     private final UserRepo userRepo;
-
-    public UserDS(UserRepo userRepo) {
-        this.userRepo = userRepo;
-    }
 
     @Override
     @Transactional

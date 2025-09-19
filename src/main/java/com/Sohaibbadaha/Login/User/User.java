@@ -1,6 +1,9 @@
 package com.Sohaibbadaha.Login.User;
 
 import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.RequiredArgsConstructor;
+import lombok.Setter;
 import org.springframework.data.annotation.CreatedDate;
 import org.springframework.data.annotation.LastModifiedDate;
 import org.springframework.data.jpa.domain.support.AuditingEntityListener;
@@ -15,9 +18,11 @@ import java.time.LocalDateTime;
 import java.util.Collection;
 import java.util.List;
 import java.util.stream.Collectors;
-
+@Getter
+@Setter
+@RequiredArgsConstructor
 @Entity
-@Table(name = "user")
+@Table(name = "users")
 @EntityListeners(AuditingEntityListener.class)
 public class User implements UserDetails , Principal {
     @Id
@@ -42,77 +47,12 @@ public class User implements UserDetails , Principal {
     private List<Role> roles;
 
 
-    public User() {
-    }
-
-    public User(Integer id, String firstname, String lastname, LocalDate date, String email, String password, Boolean accountlocked, Boolean enable, LocalDateTime created, LocalDateTime last, List<Role> roles) {
-        this.id = id;
-        this.firstname = firstname;
-        this.lastname = lastname;
-        this.date = date;
-        this.email = email;
-        this.password = password;
-        this.accountlocked = accountlocked;
-        this.enable = enable;
-        this.created = created;
-        this.last = last;
-        this.roles = roles;
-    }
-
-    public List<Role> getRoles() {
-        return roles;
-    }
-
-    public void setRoles(List<Role> roles) {
-        this.roles = roles;
-    }
-
     public String getPasword() {
         return password;
     }
 
     public void setPasword(String pasword) {
         this.password = pasword;
-    }
-
-    public Integer getId() {
-        return id;
-    }
-
-    public void setId(Integer id) {
-        this.id = id;
-    }
-
-    public String getFirstname() {
-        return firstname;
-    }
-
-    public void setFirstname(String firstname) {
-        this.firstname = firstname;
-    }
-
-    public String getLastname() {
-        return lastname;
-    }
-
-    public void setLastname(String lastname) {
-        this.lastname = lastname;
-    }
-
-    public LocalDate getDate() {
-        return date;
-    }
-
-    public void setDate(LocalDate date) {
-        this.date = date;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public void setEmail(String email) {
-        this.email = email;
     }
 
     public Boolean getAccountlocked() {
@@ -181,23 +121,5 @@ public class User implements UserDetails , Principal {
 
     }
 
-    public void setPassword(String password) {
-        this.password = password;
-    }
 
-    public LocalDateTime getCreated() {
-        return created;
-    }
-
-    public void setCreated(LocalDateTime created) {
-        this.created = created;
-    }
-
-    public LocalDateTime getLast() {
-        return last;
-    }
-
-    public void setLast(LocalDateTime last) {
-        this.last = last;
-    }
 }
