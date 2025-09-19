@@ -13,7 +13,6 @@ import org.thymeleaf.spring6.SpringTemplateEngine;
 import java.nio.charset.StandardCharsets;
 import java.util.HashMap;
 import java.util.Map;
-import java.util.Objects;
 
 @Service
 @RequiredArgsConstructor
@@ -24,30 +23,31 @@ public class EmailService {
 
     @Async
     public void sendEmail(
-           String to,
-           String username,
-           EmailTemplateName emailTemplateName,
-           String confirmationUrl,
-           String activationCode ,
-           String subject
+            String to,
+            String username,
+            EmailTemplateName emailTemplateName,
+            String confirmationUrl,
+            String activationCode,
+            String subject
     ) throws MessagingException {
-        String templatename;
-        if (emailTemplateName == null){
-            templatename = "confirm-email";
+        String templateName;
+        if (emailTemplateName == null) {
+            templateName = "confirm-email";
+        } else {
+            templateName = emailTemplateName.getName(); // Use getName() instead of name()
         }
-        else {
-            templatename =emailTemplateName.name();
-        }
+
         MimeMessage mimeMessage = javaMailSender.createMimeMessage();
-        MimeMessageHelper helper =new MimeMessageHelper(
+        MimeMessageHelper helper = new MimeMessageHelper(
                 mimeMessage,
                 MimeMessageHelper.MULTIPART_MODE_MIXED,
                 StandardCharsets.UTF_8.name()
         );
-        Map<String,Object> properties = new HashMap<>();
-        properties.put("username" , username);
-        properties.put("confirmationUrl" , confirmationUrl);
-        properties.put("activationCode" , activationCode);
+
+        Map<String, Object> properties = new HashMap<>();
+        properties.put("username", username);
+        properties.put("confirmationUrl", confirmationUrl);
+        properties.put("activationCode", activationCode); // Make sure this matches the template
 
         Context context = new Context();
         context.setVariables(properties);
@@ -55,11 +55,8 @@ public class EmailService {
         helper.setFrom("sohaibbadaha@gmail.com");
         helper.setTo(to);
         helper.setSubject(subject);
-        String template = springTemplateEngine.process(templatename ,context);
-        helper.setText(template , true);
+        String template = springTemplateEngine.process(templateName, context);
+        helper.setText(template, true);
         javaMailSender.send(mimeMessage);
     }
-
-
-
 }
