@@ -2,15 +2,21 @@ package com.Sohaibbadaha.Login.auth;
 
 import com.Sohaibbadaha.Login.Email.EmailService;
 import com.Sohaibbadaha.Login.Email.EmailTemplateName;
+import com.Sohaibbadaha.Login.Security.JwtService;
 import com.Sohaibbadaha.Login.User.*;
 import jakarta.mail.MessagingException;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.beans.factory.annotation.Value;
+import org.springframework.security.authentication.AuthenticationManager;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.security.SecureRandom;
 import java.time.LocalDateTime;
+import java.util.HashMap;
 import java.util.List;
 
 @Service
@@ -21,6 +27,8 @@ public class AuthService {
     private final PasswordEncoder passwordEncoder;
     private final TokenRepo tokenRepo;
     private final EmailService emailService;
+    private final AuthenticationManager authenticationManager;
+    private final JwtService jwtService;
     private String activationUrl ="http://localhost:4200/activate-account";
 
 
@@ -79,5 +87,34 @@ public class AuthService {
             codeBulider.append(characters.charAt(randomIndex));
         }
         return codeBulider.toString();
+    }
+
+    public AuthenticationResponse authenticate(AuthenticationRequest authenticationRequest) {
+
+        var auth = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(authenticationRequest.getEmail(),authenticationRequest.getPassword())
+        );
+        var claims = new HashMap<String , Object>();
+        var user = ((User)auth.getPrincipal());
+        claims.put("fullname",user.fullname());
+        var jwtToken = jwtService.generateToken(claims,user);
+
+
+        return AuthenticationResponse.builder().token(jwtToken).build();
+    }
+
+    public void activate(String token) throws MessagingException {
+        Token savedToken = tokenRepo.findByToken(token)
+                .orElseThrow(()-> new RuntimeException("invalid token"));
+        if (LocalDateTime.now().isAfter(savedToken.getExpiresat())){
+            sendValidationEmail(savedToken.getUser());
+            throw new RuntimeException("Activation token has expired .A new token has been sent");
+        }
+        var user = userRepo.findById(savedToken.getUser().getId())
+        .orElseThrow(()-> new UsernameNotFoundException("User not found"));
+        user.setEnable(true);
+        userRepo.save(user);
+        savedToken.setValidatedat(LocalDateTime.now());
+        tokenRepo.save(savedToken);
     }
 }
