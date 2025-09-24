@@ -37,5 +37,10 @@ public class favoritesService {
                 .map(cat -> new favoritesResponse(cat.getCatId()))
                 .collect(Collectors.toList());
     }
+    public void removeFavorite(String email, String catId) {
+        favoritesCats favorite = favoritesRepo.findByUserEmailAndCatId(email, catId)
+                .orElseThrow(() -> new RuntimeException("Favorite not found"));
+                     favoritesRepo.delete(favorite);
+    }
 
 }

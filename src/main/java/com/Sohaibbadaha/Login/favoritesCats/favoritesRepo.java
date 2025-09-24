@@ -7,6 +7,6 @@ import java.util.Optional;
 
 @Repository
 public interface favoritesRepo extends JpaRepository<favoritesCats ,Integer> {
-
+    Optional<favoritesCats> findByUserEmailAndCatId(String email, String catId);
 
 }

@@ -6,6 +6,7 @@ import java.util.List;
 
 @RestController
 @RequestMapping("/favoritesCats")
+@CrossOrigin(origins = "http://localhost:4200/favoritesCats")
 public class favoritesController {
 
     private final favoritesService favoritesService;
@@ -27,5 +28,9 @@ public class favoritesController {
     @GetMapping("/get_favorites/{email}")
     public List<favoritesResponse> getFavoritesByUser(@PathVariable String email) {
         return favoritesService.getFavoritesByUser(email);
+    }
+    @DeleteMapping("/remove/{email}/{catid}")
+    public void removeFavorite(@PathVariable String email, @PathVariable String catid) {
+        favoritesService.removeFavorite(email, catid);
     }
 }
