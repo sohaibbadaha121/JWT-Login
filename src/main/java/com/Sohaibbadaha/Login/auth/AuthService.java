@@ -98,9 +98,7 @@ public class AuthService {
         var user = ((User)auth.getPrincipal());
         claims.put("fullname",user.fullname());
         var jwtToken = jwtService.generateToken(claims,user);
-
-
-        return AuthenticationResponse.builder().token(jwtToken).build();
+        return AuthenticationResponse.builder().token(jwtToken).email(authenticationRequest.getEmail()).build();
     }
 
     public void activate(String token) throws MessagingException {

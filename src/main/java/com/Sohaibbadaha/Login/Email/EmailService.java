@@ -34,7 +34,8 @@ public class EmailService {
         if (emailTemplateName == null) {
             templateName = "confirm-email";
         } else {
-            templateName = emailTemplateName.getName(); // Use getName() instead of name()
+            templateName = emailTemplateName.getName();
+
         }
 
         MimeMessage mimeMessage = javaMailSender.createMimeMessage();

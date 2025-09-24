@@ -1,5 +1,6 @@
 package com.Sohaibbadaha.Login.User;
 
+import com.Sohaibbadaha.Login.favoritesCats.favoritesCats;
 import jakarta.persistence.*;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -47,15 +48,10 @@ public class User implements UserDetails , Principal {
     private LocalDateTime last;
     @ManyToMany(fetch = FetchType.EAGER)
     private List<Role> roles;
+    @OneToMany(mappedBy = "user", cascade = CascadeType.ALL)
+    private List<favoritesCats> favorites;
 
 
-    public String getPasword() {
-        return password;
-    }
-
-    public void setPasword(String pasword) {
-        this.password = pasword;
-    }
 
     public Boolean getAccountlocked() {
         return accountlocked;

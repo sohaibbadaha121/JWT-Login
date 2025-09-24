@@ -19,7 +19,8 @@ import java.util.function.Function;
 public class JwtService {
 
     private String secretKey ="dGhpcy1pcy1hLXN1cGVyLWxvbmctYW5kLXNlY3VyZS1zZWNyZXQta2V5LWZvci1teS1sb2dpbi1hcHA=";
-    private long jwtEX = 86400000;
+    // 1 Day (24 Hours)
+    private long jwtEX = 24 * 60 * 60 * 1000;
 
 
     public String extractUsername(String token) {

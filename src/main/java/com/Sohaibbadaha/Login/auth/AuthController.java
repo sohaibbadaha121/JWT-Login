@@ -9,21 +9,25 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/auth")
 @RequiredArgsConstructor
+@CrossOrigin(origins = "*")
 public class AuthController {
     private final AuthService authService;
-     @PostMapping("/register")
+
+    @PostMapping("/register")
     public ResponseEntity<?> register(@RequestBody @Valid RegistrationRequest request) throws MessagingException {
         authService.registar(request);
         return ResponseEntity.accepted().build();
     }
+
     @PostMapping("/authenticate")
-    public ResponseEntity<AuthenticationResponse>  authenticate(
-            @RequestBody @Valid AuthenticationRequest authenticationRequest){
-            return ResponseEntity.ok(authService.authenticate(authenticationRequest));
+    public ResponseEntity<AuthenticationResponse> authenticate(
+            @RequestBody @Valid AuthenticationRequest authenticationRequest) {
+        return ResponseEntity.ok(authService.authenticate(authenticationRequest));
     }
+
     @GetMapping("/activate-account")
     public void confirm(@RequestParam String token) throws MessagingException {
 
-         authService.activate(token);
+        authService.activate(token);
     }
 }

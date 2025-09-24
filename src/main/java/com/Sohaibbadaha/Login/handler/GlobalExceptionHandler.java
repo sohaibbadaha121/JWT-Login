@@ -1,7 +1,6 @@
 package com.Sohaibbadaha.Login.handler;
 
 import jakarta.mail.MessagingException;
-import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.DisabledException;
@@ -14,12 +13,11 @@ import java.util.HashSet;
 import java.util.Set;
 
 import static com.Sohaibbadaha.Login.handler.BusinessErorrCode.*;
-import static org.ietf.jgss.GSSException.UNAUTHORIZED;
-import static org.springframework.http.HttpStatus.INTERNAL_SERVER_ERROR;
-import static sun.security.timestamp.TSResponse.BAD_REQUEST;
+import static org.springframework.http.HttpStatus.*;
 
 @RestControllerAdvice
 public class GlobalExceptionHandler {
+
     @ExceptionHandler(LockedException.class)
     public ResponseEntity<ExceptionResponse> handleException(LockedException exception){
         return ResponseEntity.
@@ -31,7 +29,6 @@ public class GlobalExceptionHandler {
                                 .error(exception.getMessage())
                                 .build()
                 );
-
     }
 
     @ExceptionHandler(DisabledException.class)
@@ -45,7 +42,6 @@ public class GlobalExceptionHandler {
                                 .error(exception.getMessage())
                                 .build()
                 );
-
     }
 
     @ExceptionHandler(BadCredentialsException.class)
@@ -59,8 +55,8 @@ public class GlobalExceptionHandler {
                                 .error(BAD_CREDENTIALS.getDescription())
                                 .build()
                 );
-
     }
+
     @ExceptionHandler(MessagingException.class)
     public ResponseEntity<ExceptionResponse> handleException(MessagingException exception){
         return ResponseEntity.
@@ -70,21 +66,18 @@ public class GlobalExceptionHandler {
                                 .error(exception.getMessage())
                                 .build()
                 );
-
     }
-        @ExceptionHandler(MethodArgumentNotValidException.class)
-        public ResponseEntity<ExceptionResponse> handleException(MethodArgumentNotValidException exception){
-            Set<String> errors = new HashSet<>();
-            exception.getBindingResult().getAllErrors()
-                    .forEach(error ->{
-                           var errorMassage = error.getDefaultMessage();
-                           errors.add(errorMassage);
-                    });
 
-                return ResponseEntity.
-                    status(BAD_REQUEST)
-                         .body(
-                                 ExceptionResponse.builder()
+    @ExceptionHandler(MethodArgumentNotValidException.class)
+    public ResponseEntity<ExceptionResponse> handleException(MethodArgumentNotValidException exception){
+        Set<String> errors = new HashSet<>();
+        exception.getBindingResult().getAllErrors()
+                .forEach(error -> errors.add(error.getDefaultMessage()));
+
+        return ResponseEntity.
+                status(BAD_REQUEST)
+                .body(
+                        ExceptionResponse.builder()
                                 .validationErrors(errors)
                                 .build()
                 );
@@ -97,11 +90,9 @@ public class GlobalExceptionHandler {
                 status(INTERNAL_SERVER_ERROR)
                 .body(
                         ExceptionResponse.builder()
-                                .errorDescription("Internal error , ")
+                                .errorDescription("Internal error")
                                 .error(exception.getMessage())
                                 .build()
                 );
-
     }
-
 }
